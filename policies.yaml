@@ -1,0 +1,67 @@
+# Which network changes the copilot may make on its own, and which wait for a person.
+# Edit this file to match your operator's change process. No code changes needed.
+#
+# Each rule matches action kinds (add_site, remove_site, move_site, set_power, or "*")
+# and a list of conditions on the change's predicted facts:
+#   power_dbm, power_change_db, coverage_delta_pts, worst_zone_delta_pts, sites_after
+# ops: gt, gte, lt, lte, eq, ne, in, not_in, abs_gt, abs_lte
+# decision: allow | flag | require_approval | block   (the strictest matching rule wins)
+
+rules:
+  - id: power-cap
+    description: Transmit power above 46 dBm exceeds the site license
+    actions: [set_power, add_site]
+    when:
+      - {field: power_dbm, op: gt, value: 46}
+    decision: block
+    severity: high
+
+  - id: keep-two-sites
+    description: The network must keep at least two sites on air
+    actions: [remove_site]
+    when:
+      - {field: sites_after, op: lt, value: 2}
+    decision: block
+    severity: high
+
+  - id: new-site
+    description: A new site needs a lease and budget sign-off
+    actions: [add_site]
+    decision: require_approval
+    severity: high
+
+  - id: decommission
+    description: Taking a site off air needs sign-off
+    actions: [remove_site]
+    decision: require_approval
+    severity: high
+
+  - id: relocation
+    description: Moving a site needs a site survey and sign-off
+    actions: [move_site]
+    decision: require_approval
+    severity: medium
+
+  - id: large-power-change
+    description: Power changes bigger than 3 dB need RF engineering sign-off
+    actions: [set_power]
+    when:
+      - {field: power_change_db, op: abs_gt, value: 3}
+    decision: require_approval
+    severity: medium
+
+  - id: collateral-damage
+    description: The change would cut coverage in some area by more than 2 points
+    actions: ["*"]
+    when:
+      - {field: worst_zone_delta_pts, op: lt, value: -2}
+    decision: require_approval
+    severity: high
+
+  - id: power-tweak
+    description: Small power tweaks run automatically and are logged for the RF team
+    actions: [set_power]
+    when:
+      - {field: power_change_db, op: abs_lte, value: 3}
+    decision: flag
+    severity: low

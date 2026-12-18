@@ -1,0 +1,10 @@
+# Named areas people can ask about. Coordinates are scene meters (x east, y north),
+# matching the study area in data/radio_maps.npz (600 m x 600 m centered on 0,0).
+# For a real campus, scripts/osm_to_scene.py can convert latitude/longitude boxes into this format.
+zones:
+  - {name: North-west, x: [-300, -100], y: [0, 300],    aliases: [northwest, nw, upper left]}
+  - {name: North,      x: [-100, 100],  y: [0, 300],    aliases: [north side, upper middle, top]}
+  - {name: North-east, x: [100, 300],   y: [0, 300],    aliases: [northeast, ne, upper right]}
+  - {name: South-west, x: [-300, -100], y: [-300, 0],   aliases: [southwest, sw, lower left]}
+  - {name: South,      x: [-100, 100],  y: [-300, 0],   aliases: [south side, lower middle, bottom]}
+  - {name: South-east, x: [100, 300],   y: [-300, 0],   aliases: [southeast, se, lower right]}

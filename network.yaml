@@ -1,0 +1,7 @@
+# Starting network for the demo: three sites on air, leaving the east side weak.
+# cand = index of a ray-traced candidate rooftop in the radio-map file.
+radio_maps: data/radio_maps.npz
+sites:
+  - {id: S1, cand: 10, power_dbm: 40}
+  - {id: S2, cand: 4,  power_dbm: 40}
+  - {id: S3, cand: 11, power_dbm: 40}

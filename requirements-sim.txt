@@ -1,0 +1,6 @@
+# Only for regenerating radio maps or building your own campus scene.
+-r requirements.txt
+sionna-rt>=2.0
+trimesh>=4.0
+shapely>=2.0
+mapbox_earcut>=1.0

@@ -1,0 +1,6 @@
+# What the app needs. No GPU, no Sionna: it reads the precomputed radio maps.
+streamlit>=1.50
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+pyyaml>=6.0
