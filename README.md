@@ -5,6 +5,8 @@
 [![tests](https://github.com/naveditachaudhary-pixel/campus-coverage-copilot/actions/workflows/tests.yml/badge.svg)](https://github.com/naveditachaudhary-pixel/campus-coverage-copilot/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
 
+**[▶ Try the live demo](https://campus-coverage-copilot.streamlit.app)** · no sign-up
+
 ![Copilot proposing a new site for the north-east](docs/copilot.png)
 
 ## What it does
